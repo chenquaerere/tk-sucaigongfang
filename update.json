@@ -1,7 +1,7 @@
 {
   "version": "1.9.101",
   "latest": "1.9.101",
-  "notes": "v1.9.101：修：云端卡密激活不上报，管理后台一直显示未激活；server/cloud_card.py::DEFAULT_BASE：https://43.136.48.123/cards → https://43.136.48.123/tkapi（公网授权 API 入口）；Caddy：新增 handle /cards/v1/（uri strip_prefix /cards）兼容已发布的旧客户端；/cards/ 管理台继续 404\nv1.9.100：模型下载提速 + 进度修复；watermark/core/engines/models.py::download_urls()：前置自有腾讯云镜像（14 个模型权重已上传），GitHub 直链补 ghfast.top / gh-proxy.com 中转，去重保序；rank_sources()：并发探测上限 4→8；新增 PROBE_TOTAL=4.5s 总等待上限，慢源不再拖住开始下载；晚到结果仍写缓存\nv1.9.99：模型中心 × 高清修复联动；模型中心重做（frontend/js/app.js）：汇总统计 / 安装状态筛选 / 搜索 / 卡片状态；下载安装进度条 + 取消安装；已安装模型可卸载并重新下载；卡片提供「用它高清」；后端（server/services.py、watermark/core/engines/models.py、server/api.py）：模型权重自由安装/卸载，delete_model 禁止删除正在下载或高清任务正在用的模型；下载支持取消（DownloadCancelled + cancel_event）；/api/hd/models 返回 face_model，/api/models/status 返回 size_mb/deletable/downloads\nv1.9.98：修：云端心跳不误伤旧本地卡密（1.9.97 兼容性回归）；云端 _tools/tkcard/app.py /v1/verify：code 查询但数据库未登记时返回 404 NOT_FOUND（以前走 not_found 分支回 401 TOKEN_INVALID 并累加 IP/卡密失败计数）；token 查询无效仍回 401 TOKEN_INVALID；客户端 server/cloud_card.py：VERIFY_BLOCK_CODES = BLOCK_CODES | {\"DEVICE_MISMATCH\"}（去掉 TOKEN_INVALID）",
+  "notes": "v1.9.101：修复部分卡密激活后管理后台未及时显示「已激活」的问题；激活状态会自动同步，重启软件或稍等片刻后即可在后台看到已激活与绑定设备\nv1.9.100：优化模型下载速度与稳定性，自动选择更快的下载源；修复模型下载进度偶尔显示 0 或长时间不更新的问题\nv1.9.99：模型中心全新升级：支持下载安装、取消安装、卸载后重新安装模型，并显示实时下载进度；高清修复与模型中心联动：选择未安装的模型时会提示，并可直接跳转到模型中心下载\nv1.9.98：优化云端授权校验，旧的本地卡密不会再被误判；断网或云端未登记时，已激活卡密的正常使用不受影响",
   "size": 41810681,
   "sha256": "04fd1a740d638ade84d576fd5b192f23089167263381f6375a2dba1a670d219d",
   "asset": "TKStudio-1.9.101-cover.zip",
